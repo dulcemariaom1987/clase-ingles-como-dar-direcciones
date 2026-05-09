@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Class — Giving Directions 🗺️</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --bg: #060610;
+  --card: #0d0d1e;
+  --card2: #10101f;
+  --border: #1e1e3a;
+  --cyan: #00e5ff;
+  --green: #00ff88;
+  --pink: #ff0080;
+  --yellow: #ffe600;
+  --purple: #bf00ff;
+  --orange: #ff6a00;
+  --amber: #ffb300;
+  --text: #dde0ff;
+  --muted: #7070a0;
+  --gc: 0 0 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 15%, rgba(0,229,255,.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(191,0,255,.05) 0%, transparent 55%);
+  background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+}
+
+/* ===== STICKY HEADER ===== */
+#top-bar {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(6,6,16,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,229,255,.18);
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+#top-bar h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: var(--gc) var(--cyan);
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+.progress-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.prog-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+  transition: all .35s;
+  cursor: pointer;
+}
+.prog-dot.active {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+#timer-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  color: var(--yellow);
+  text-shadow: var(--gc) var(--yellow);
+  min-width: 70px; text-align: right;
+  cursor: pointer;
+  user-select: none;
+}
+#timer-display span { font-size: 10px; color: var(--muted); display: block; text-align: right; }
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 900px; margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+.section-header {
+  display: flex; align-items: flex-start; gap: 18px;
+  margin-bottom: 36px;
+  position: relative;
+}
+.sec-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 64px; font-weight: 900;
+  line-height: 1;
+  opacity: .08;
+  position: absolute; top: -10px; left: -5px;
+  pointer-events: none; user-select: none;
+}
+.sec-icon { font-size: 36px; margin-top: 4px; }
+.sec-title-wrap { flex: 1; }
+.sec-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 4px;
+  opacity: .7;
+}
+.sec-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.badge {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+/* section color themes */
+.s-cyan .sec-title, .s-cyan .sec-tag { color: var(--cyan); }
+.s-cyan .sec-num { color: var(--cyan); }
+.s-cyan .badge-time { color: var(--cyan); }
+.s-green .sec-title, .s-green .sec-tag { color: var(--green); }
+.s-green .sec-num { color: var(--green); }
+.s-green .badge-time { color: var(--green); }
+.s-pink .sec-title, .s-pink .sec-tag { color: var(--pink); }
+.s-pink .sec-num { color: var(--pink); }
+.s-pink .badge-time { color: var(--pink); }
+.s-orange .sec-title, .s-orange .sec-tag { color: var(--orange); }
+.s-orange .sec-num { color: var(--orange); }
+.s-orange .badge-time { color: var(--orange); }
+.s-yellow .sec-title, .s-yellow .sec-tag { color: var(--yellow); }
+.s-yellow .sec-num { color: var(--yellow); }
+.s-yellow .badge-time { color: var(--yellow); }
+.s-purple .sec-title, .s-purple .sec-tag { color: var(--purple); }
+.s-purple .sec-num { color: var(--purple); }
+.s-purple .badge-time { color: var(--purple); }
+.s-amber .sec-title, .s-amber .sec-tag { color: var(--amber); }
+.s-amber .sec-num { color: var(--amber); }
+.s-amber .badge-time { color: var(--amber); }
+
+.divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,.2), transparent);
+  margin: 0 24px;
+}
+
+/* ===== HERO ===== */
+#s1 {
+  padding-top: 80px; padding-bottom: 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(30px, 7vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cyan);
+  text-shadow: 0 0 30px var(--cyan), 0 0 60px rgba(0,229,255,.4);
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(12px, 2.5vw, 18px);
+  color: var(--green);
+  text-shadow: var(--gc) var(--green);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.hero-info {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.info-pill {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.info-pill strong { color: var(--text); }
+.objetivos {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+  padding: 24px 28px;
+  text-align: left;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.objetivos h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px; letter-spacing: 2px;
+  color: var(--cyan); text-transform: uppercase; margin-bottom: 14px;
+}
+.objetivos li {
+  list-style: none; padding: 5px 0;
+  font-size: 14px; color: var(--text);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.objetivos li::before { content: "✦"; color: var(--cyan); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* ===== VOCABULARY ===== */
+.vocab-section-label {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 14px; color: var(--muted);
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.vocab-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: border-color .2s, box-shadow .2s;
+  cursor: default;
+}
+.vocab-card:hover { border-color: rgba(0,229,255,.4); box-shadow: 0 0 16px rgba(0,229,255,.08); }
+.vocab-en {
+  font-size: 17px; font-weight: 700;
+  line-height: 1.2;
+}
+.vocab-es {
+  font-size: 11px; color: var(--muted); margin-top: 2px;
+}
+.c-cyan .vocab-en { color: var(--cyan); }
+.c-green .vocab-en { color: var(--green); }
+.c-pink .vocab-en { color: var(--pink); }
+.c-yellow .vocab-en { color: var(--yellow); }
+.c-orange .vocab-en { color: var(--orange); }
+.c-purple .vocab-en { color: var(--purple); }
+
+/* ===== PHRASES ===== */
+.phrase-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.phrase-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.phrase-card:hover { border-color: rgba(0,255,136,.3); }
+.phrase-en { font-size: 18px; font-weight: 600; flex: 1; }
+.phrase-es { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.ph-cyan .phrase-en { color: var(--cyan); }
+.ph-green .phrase-en { color: var(--green); }
+.ph-yellow .phrase-en { color: var(--yellow); }
+.ph-pink .phrase-en { color: var(--pink); }
+.ph-orange .phrase-en { color: var(--orange); }
+.sub-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted); margin: 24px 0 12px;
+}
+
+/* ===== AUDIO BUTTON ===== */
+.audio-btn {
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  transition: background .2s, box-shadow .2s, transform .15s;
+  flex-shrink: 0;
+  color: var(--cyan);
+}
+.audio-btn:hover { background: rgba(0,229,255,.12); box-shadow: 0 0 12px rgba(0,229,255,.35); }
+.audio-btn.playing {
+  animation: pulse-ring .55s ease infinite alternate;
+  background: rgba(0,229,255,.18);
+}
+.audio-btn.ab-green { color: var(--green); }
+.audio-btn.ab-green:hover { background: rgba(0,255,136,.12); box-shadow: 0 0 12px rgba(0,255,136,.35); }
+.audio-btn.ab-green.playing { background: rgba(0,255,136,.18); }
+.audio-btn.ab-pink { color: var(--pink); }
+.audio-btn.ab-pink:hover { background: rgba(255,0,128,.12); box-shadow: 0 0 12px rgba(255,0,128,.35); }
+.audio-btn.ab-pink.playing { background: rgba(255,0,128,.18); }
+.audio-btn.ab-yellow { color: var(--yellow); }
+.audio-btn.ab-yellow:hover { background: rgba(255,230,0,.12); box-shadow: 0 0 12px rgba(255,230,0,.35); }
+.audio-btn.ab-yellow.playing { background: rgba(255,230,0,.18); }
+.audio-btn.ab-orange { color: var(--orange); }
+.audio-btn.ab-amber { color: var(--amber); }
+.audio-btn.ab-amber:hover { background: rgba(255,179,0,.12); }
+.audio-btn.ab-amber.playing { background: rgba(255,179,0,.18); }
+
+@keyframes pulse-ring {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); box-shadow: 0 0 18px currentColor; }
+}
+
+/* ===== DIALOGUE ===== */
+.dialogue-intro {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
+  font-size: 14px; color: var(--muted); line-height: 1.7;
+}
+.dialogue-intro strong { color: var(--text); }
+.play-all-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: none;
+  border: 1.5px solid var(--pink);
+  color: var(--pink);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 20px;
+}
+.play-all-btn:hover { background: rgba(255,0,128,.1); box-shadow: 0 0 14px rgba(255,0,128,.3); }
+.play-all-btn.playing { background: rgba(255,0,128,.15); animation: pulse-ring .6s ease infinite alternate; }
+.play-all-btn .icon { font-size: 18px; }
+.dialogue-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.bubble-row { display: flex; align-items: flex-start; gap: 10px; }
+.bubble-row.right { flex-direction: row-reverse; }
+.speaker-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+.bubble {
+  border-radius: 14px;
+  padding: 10px 16px;
+  max-width: 75%;
+}
+.bubble-a { background: rgba(0,229,255,.08); border: 1px solid rgba(0,229,255,.2); }
+.bubble-b { background: rgba(0,255,136,.08); border: 1px solid rgba(0,255,136,.2); }
+.bubble-speaker {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.bubble-a .bubble-speaker { color: var(--cyan); }
+.bubble-b .bubble-speaker { color: var(--green); }
+.bubble-text { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.bubble-a .bubble-text { color: var(--cyan); }
+.bubble-b .bubble-text { color: var(--green); }
+.bubble-footer {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 8px; margin-top: 6px;
+}
+
+/* Questions toggle */
+.q-list { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.q-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.q-btn {
+  width: 100%; text-align: left;
+  background: none; border: none; cursor: pointer;
+  padding: 13px 18px;
+  font-family: 'Exo 2', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--text);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px;
+}
+.q-btn:hover { background: rgba(255,255,255,.03); }
+.q-arrow { color: var(--pink); font-size: 12px; transition: transform .2s; flex-shrink: 0; }
+.q-btn.open .q-arrow { transform: rotate(180deg); }
+.q-answer {
+  display: none; padding: 0 18px 13px;
+  font-size: 14px; color: var(--pink); font-weight: 600;
+}
+.q-answer.show { display: block; }
+.q-answer .ans-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--muted); margin-bottom: 3px;
+}
+
+/* ===== READING ===== */
+.reading-card {
+  background: var(--card); border: 1px solid rgba(255,106,0,.25);
+  border-left: 3px solid var(--orange);
+  border-radius: 12px; padding: 24px 22px;
+  margin-bottom: 24px;
+}
+.reading-controls {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.reading-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 700;
+}
+.reading-text {
+  font-size: 16px; line-height: 1.85;
+  color: var(--text);
+}
+.en-word { color: var(--orange); font-weight: 600; }
+
+/* ===== EXERCISES ===== */
+.exercise-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px 22px;
+  margin-bottom: 16px;
+}
+.ex-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ex-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+.word-bank {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+  background: rgba(255,255,255,.03); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px;
+}
+.word-bank-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; width: 100%; margin-bottom: 4px; }
+.wb-word {
+  background: rgba(255,230,0,.08); border: 1px solid rgba(255,230,0,.3);
+  color: var(--yellow); border-radius: 6px;
+  padding: 4px 12px; font-size: 14px; font-weight: 600;
+}
+.fill-line {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 15px; line-height: 1.8;
+}
+.fill-line:last-of-type { border-bottom: none; }
+.fill-line span { color: var(--text); }
+.input-word {
+  background: rgba(255,255,255,.05);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: 'Exo 2', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--text);
+  width: 130px; outline: none;
+  transition: border-color .2s;
+}
+.input-word:focus { border-color: var(--yellow); }
+.input-word.correct { border-color: var(--green); color: var(--green); background: rgba(0,255,136,.08); }
+.input-word.incorrect { border-color: var(--pink); color: var(--pink); background: rgba(255,0,128,.08); }
+.ex-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn-check {
+  background: none; border: 1.5px solid var(--yellow); color: var(--yellow);
+  border-radius: 8px; padding: 9px 20px;
+  font-family: 'Exo 2', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.btn-check:hover { background: rgba(255,230,0,.1); box-shadow: 0 0 12px rgba(255,230,0,.3); }
+.btn-reveal {
+  background: none; border: 1.5px solid var(--muted); color: var(--muted);
+  border-radius: 8px; padding: 9px 20px;
+  font-family: 'Exo 2', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.btn-reveal:hover { border-color: var(--text); color: var(--text); }
+
+/* ===== MAP ===== */
+.map-wrap {
+  background: var(--card); border: 1px solid rgba(191,0,255,.3);
+  border-radius: 14px; padding: 20px;
+  margin-bottom: 24px;
+}
+.map-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px; letter-spacing: 2px; color: var(--purple); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.activity-map { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
+.duo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+@media (max-width: 560px) { .duo-cards { grid-template-columns: 1fr; } }
+.duo-card {
+  border-radius: 12px; padding: 18px 16px;
+}
+.duo-dad { background: rgba(0,229,255,.06); border: 1.5px solid rgba(0,229,255,.3); }
+.duo-son { background: rgba(0,255,136,.06); border: 1.5px solid rgba(0,255,136,.3); }
+.duo-role {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.duo-dad .duo-role { color: var(--cyan); }
+.duo-son .duo-role { color: var(--green); }
+.duo-text { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+.duo-english {
+  font-size: 16px; font-weight: 700;
+  border-radius: 8px; padding: 10px 14px;
+  margin-top: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.duo-dad .duo-english { background: rgba(0,229,255,.1); color: var(--cyan); }
+.duo-son .duo-english { background: rgba(0,255,136,.1); color: var(--green); }
+.son-hint {
+  background: rgba(255,255,255,.04); border: 1px dashed var(--border);
+  border-radius: 8px; padding: 10px 14px; margin-top: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.son-hint strong { color: var(--green); }
+
+/* ===== LISTEN & REPEAT ===== */
+.listen-repeat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.lr-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.lr-card:hover { border-color: rgba(255,179,0,.3); box-shadow: 0 0 14px rgba(255,179,0,.08); }
+.lr-num { font-family: 'Orbitron', sans-serif; font-size: 11px; color: var(--muted); width: 18px; flex-shrink: 0; }
+.lr-text { font-size: 15px; font-weight: 600; color: var(--amber); flex: 1; }
+
+/* ===== HOMEWORK ===== */
+#s8 {
+  background: rgba(255,179,0,.02);
+  border-top: 1px solid rgba(255,179,0,.15);
+}
+.hw-banner {
+  background: linear-gradient(135deg, rgba(255,179,0,.12), rgba(255,106,0,.08));
+  border: 1.5px solid rgba(255,179,0,.3);
+  border-radius: 14px; padding: 22px 24px; margin-bottom: 36px;
+  text-align: center;
+}
+.hw-banner h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 4vw, 26px); font-weight: 900;
+  color: var(--amber); text-shadow: var(--gc) var(--amber);
+  margin-bottom: 8px;
+}
+.hw-banner p { font-size: 14px; color: var(--muted); }
+.hw-section { margin-bottom: 40px; }
+.hw-section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hw-section-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(255,179,0,.3), transparent);
+}
+
+/* ===== MISC ===== */
+.tip-box {
+  background: rgba(255,255,255,.03); border-left: 3px solid var(--purple);
+  border-radius: 0 8px 8px 0; padding: 12px 16px;
+  font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 16px;
+}
+.tip-box strong { color: var(--purple); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+.info-callout {
+  background: rgba(0,229,255,.05); border: 1px solid rgba(0,229,255,.2);
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+  font-size: 14px; color: var(--text); line-height: 1.7;
+}
+.info-callout strong { color: var(--cyan); }
+.info-callout .emoji { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ===== STICKY HEADER ===== -->
+<div id="top-bar">
+  <h1>🗺️ GIVING DIRECTIONS</h1>
+  <div class="progress-dots" id="prog-dots">
+    <div class="prog-dot active" onclick="scrollToSec('s1')" title="Intro"></div>
+    <div class="prog-dot" onclick="scrollToSec('s2')" title="Vocabulario"></div>
+    <div class="prog-dot" onclick="scrollToSec('s3')" title="Frases Clave"></div>
+    <div class="prog-dot" onclick="scrollToSec('s4')" title="Listening"></div>
+    <div class="prog-dot" onclick="scrollToSec('s5')" title="Reading"></div>
+    <div class="prog-dot" onclick="scrollToSec('s6')" title="Escritura"></div>
+    <div class="prog-dot" onclick="scrollToSec('s7')" title="Actividad Dúo"></div>
+    <div class="prog-dot" onclick="scrollToSec('s8')" title="Tarea"></div>
+  </div>
+  <div id="timer-display" onclick="toggleTimer()">60:00<span>▶ INICIAR</span></div>
+</div>
+
+<!-- ===== S1: HERO ===== -->
+<section id="s1" class="section">
+  <p class="hero-sub">Clase de inglés en vivo</p>
+  <h1 class="hero-title">Giving Directions</h1>
+  <div class="hero-info">
+    <div class="info-pill">⏱️ <strong>60 minutos</strong></div>
+    <div class="info-pill">👨‍👦 <strong>Papá &amp; Hijo</strong></div>
+    <div class="info-pill">🌐 <strong>Nivel básico–intermedio</strong></div>
+    <div class="info-pill">📍 <strong>Tema: Direcciones</strong></div>
+  </div>
+  <div class="objetivos">
+    <h3>🎯 Al final de esta clase van a poder…</h3>
+    <ul>
+      <li>Preguntar cómo llegar a un lugar en inglés</li>
+      <li>Dar y entender instrucciones para llegar a un lugar</li>
+      <li>Usar vocabulario de lugares comunes (banco, farmacia, parque…)</li>
+      <li>Usar frases como <em>"Go straight", "Turn left", "It's next to..."</em></li>
+    </ul>
+  </div>
+  <div class="tip-box" style="max-width:560px;margin:20px auto 0;">
+    <strong>💡 Consejo para la clase:</strong> No se preocupen por pronunciar perfecto.
+    Usen los botones 🔊 para escuchar cómo suena cada palabra o frase, y luego intenten repetirla en voz alta. ¡Eso es lo más importante!
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S2: VOCABULARIO ===== -->
+<section id="s2" class="section">
+  <div class="section-header">
+    <div class="sec-num">02</div>
+    <div class="sec-icon">📚</div>
+    <div class="sec-title-wrap s-green">
+      <div class="sec-tag">Sección 2 · 10 minutos</div>
+      <div class="sec-title">Vocabulario Esencial</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--green)">⏱ 10 min</span>
+        <span class="badge" style="color:var(--cyan)">👨‍👦 Papá &amp; Hijo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <span class="emoji">📢</span> Hagan clic en 🔊 para <strong>escuchar la pronunciación</strong> de cada palabra. Luego repítanla en voz alta juntos. No hay que memorizar todo — enfóquense en las palabras que más les llamen la atención.
+  </div>
+
+  <div class="vocab-section-label" style="color:var(--green)">🏙️ Lugares (Places)</div>
+  <div class="vocab-grid">
+    <div class="vocab-card c-green">
+      <div><div class="vocab-en">Pharmacy</div><div class="vocab-es">Farmacia</div></div>
+      <button class="audio-btn ab-green" data-speak="Pharmacy">🔊</button>
+    </div>
+    <div class="vocab-card c-cyan">
+      <div><div class="vocab-en">Hospital</div><div class="vocab-es">Hospital</div></div>
+      <button class="audio-btn" data-speak="Hospital">🔊</button>
+    </div>
+    <div class="vocab-card c-green">
+      <div><div class="vocab-en">Bank</div><div class="vocab-es">Banco</div></div>
+      <button class="audio-btn ab-green" data-speak="Bank">🔊</button>
+    </div>
+    <div class="vocab-card c-cyan">
+      <div><div class="vocab-en">Park</div><div class="vocab-es">Parque</div></div>
+      <button class="audio-btn" data-speak="Park">🔊</button>
+    </div>
+    <div class="vocab-card c-green">
+      <div><div class="vocab-en">School</div><div class="vocab-es">Escuela / Colegio</div></div>
+      <button class="audio-btn ab-green" data-speak="School">🔊</button>
+    </div>
+    <div class="vocab-card c-cyan">
+      <div><div class="vocab-en">Restaurant</div><div class="vocab-es">Restaurante</div></div>
+      <button class="audio-btn" data-speak="Restaurant">🔊</button>
+    </div>
+    <div class="vocab-card c-green">
+      <div><div class="vocab-en">Supermarket</div><div class="vocab-es">Supermercado</div></div>
+      <button class="audio-btn ab-green" data-speak="Supermarket">🔊</button>
+    </div>
+    <div class="vocab-card c-cyan">
+      <div><div class="vocab-en">Bus stop</div><div class="vocab-es">Parada de autobús</div></div>
+      <button class="audio-btn" data-speak="Bus stop">🔊</button>
+    </div>
+  </div>
+
+  <div class="vocab-section-label" style="color:var(--yellow)">🧭 Palabras de dirección (Direction Words)</div>
+  <div class="vocab-grid">
+    <div class="vocab-card c-yellow">
+      <div><div class="vocab-en">Straight</div><div class="vocab-es">Recto / Derecho</div></div>
+      <button class="audio-btn ab-yellow" data-speak="Straight">🔊</button>
+    </div>
+    <div class="vocab-card c-orange">
+      <div><div class="vocab-en">Left</div><div class="vocab-es">Izquierda</div></div>
+      <button class="audio-btn ab-orange" data-speak="Left">🔊</button>
+    </div>
+    <div class="vocab-card c-yellow">
+      <div><div class="vocab-en">Right</div><div class="vocab-es">Derecha</div></div>
+      <button class="audio-btn ab-yellow" data-speak="Right">🔊</button>
+    </div>
+    <div class="vocab-card c-orange">
+      <div><div class="vocab-en">Corner</div><div class="vocab-es">Esquina</div></div>
+      <button class="audio-btn ab-orange" data-speak="Corner">🔊</button>
+    </div>
+    <div class="vocab-card c-yellow">
+      <div><div class="vocab-en">Block</div><div class="vocab-es">Cuadra</div></div>
+      <button class="audio-btn ab-yellow" data-speak="Block">🔊</button>
+    </div>
+    <div class="vocab-card c-orange">
+      <div><div class="vocab-en">Traffic light</div><div class="vocab-es">Semáforo</div></div>
+      <button class="audio-btn ab-orange" data-speak="Traffic light">🔊</button>
+    </div>
+    <div class="vocab-card c-yellow">
+      <div><div class="vocab-en">Turn</div><div class="vocab-es">Doblar / Girar</div></div>
+      <button class="audio-btn ab-yellow" data-speak="Turn">🔊</button>
+    </div>
+    <div class="vocab-card c-orange">
+      <div><div class="vocab-en">Cross</div><div class="vocab-es">Cruzar</div></div>
+      <button class="audio-btn ab-orange" data-speak="Cross">🔊</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S3: FRASES CLAVE ===== -->
+<section id="s3" class="section">
+  <div class="section-header">
+    <div class="sec-num">03</div>
+    <div class="sec-icon">💬</div>
+    <div class="sec-title-wrap s-cyan">
+      <div class="sec-tag">Sección 3 · 10 minutos</div>
+      <div class="sec-title">Frases Clave</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--cyan)">⏱ 10 min</span>
+        <span class="badge" style="color:var(--cyan)">👨‍👦 Papá &amp; Hijo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <span class="emoji">🎙️</span> Escuchen cada frase con 🔊 y repítanla en voz alta. <strong>Papá</strong>: enfócate en las de preguntar. <strong>Hijo</strong>: practica también las de dar direcciones.
+  </div>
+
+  <div class="sub-label" style="color:var(--cyan)">❓ Para preguntar (Asking)</div>
+  <div class="phrase-list">
+    <div class="phrase-card ph-cyan">
+      <div style="flex:1">
+        <div class="phrase-en">Where is the pharmacy?</div>
+        <div class="phrase-es">¿Dónde está la farmacia?</div>
+      </div>
+      <button class="audio-btn" data-speak="Where is the pharmacy?">🔊</button>
+    </div>
+    <div class="phrase-card ph-cyan">
+      <div style="flex:1">
+        <div class="phrase-en">How do I get to the hospital?</div>
+        <div class="phrase-es">¿Cómo llego al hospital?</div>
+      </div>
+      <button class="audio-btn" data-speak="How do I get to the hospital?">🔊</button>
+    </div>
+    <div class="phrase-card ph-cyan">
+      <div style="flex:1">
+        <div class="phrase-en">Excuse me, can you help me?</div>
+        <div class="phrase-es">Disculpe, ¿me puede ayudar?</div>
+      </div>
+      <button class="audio-btn" data-speak="Excuse me, can you help me?">🔊</button>
+    </div>
+  </div>
+
+  <div class="sub-label" style="color:var(--green);margin-top:28px">📍 Para dar direcciones (Giving Directions)</div>
+  <div class="phrase-list">
+    <div class="phrase-card ph-green">
+      <div style="flex:1">
+        <div class="phrase-en">Go straight.</div>
+        <div class="phrase-es">Sigue recto.</div>
+      </div>
+      <button class="audio-btn ab-green" data-speak="Go straight.">🔊</button>
+    </div>
+    <div class="phrase-card ph-green">
+      <div style="flex:1">
+        <div class="phrase-en">Turn left. / Turn right.</div>
+        <div class="phrase-es">Dobla a la izquierda. / Dobla a la derecha.</div>
+      </div>
+      <button class="audio-btn ab-green" data-speak="Turn left. Turn right.">🔊</button>
+    </div>
+    <div class="phrase-card ph-green">
+      <div style="flex:1">
+        <div class="phrase-en">Cross the street.</div>
+        <div class="phrase-es">Cruza la calle.</div>
+      </div>
+      <button class="audio-btn ab-green" data-speak="Cross the street.">🔊</button>
+    </div>
+    <div class="phrase-card ph-yellow">
+      <div style="flex:1">
+        <div class="phrase-en">At the traffic light, turn left.</div>
+        <div class="phrase-es">En el semáforo, dobla a la izquierda.</div>
+      </div>
+      <button class="audio-btn ab-yellow" data-speak="At the traffic light, turn left.">🔊</button>
+    </div>
+    <div class="phrase-card ph-yellow">
+      <div style="flex:1">
+        <div class="phrase-en">It's on the corner.</div>
+        <div class="phrase-es">Está en la esquina.</div>
+      </div>
+      <button class="audio-btn ab-yellow" data-speak="It's on the corner.">🔊</button>
+    </div>
+    <div class="phrase-card ph-yellow">
+      <div style="flex:1">
+        <div class="phrase-en">It's next to the bank.</div>
+        <div class="phrase-es">Está al lado del banco.</div>
+      </div>
+      <button class="audio-btn ab-yellow" data-speak="It's next to the bank.">🔊</button>
+    </div>
+    <div class="phrase-card ph-green">
+      <div style="flex:1">
+        <div class="phrase-en">It's two blocks away.</div>
+        <div class="phrase-es">Está a dos cuadras.</div>
+      </div>
+      <button class="audio-btn ab-green" data-speak="It's two blocks away.">🔊</button>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Pro tip:</strong> En inglés coloquial también puedes decir <strong>"Straight ahead"</strong> en vez de "Go straight" — significa exactamente lo mismo. ¡Muy común en películas y series!
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S4: LISTENING ===== -->
+<section id="s4" class="section">
+  <div class="section-header">
+    <div class="sec-num">04</div>
+    <div class="sec-icon">🎧</div>
+    <div class="sec-title-wrap s-pink">
+      <div class="sec-tag">Sección 4 · 10 minutos</div>
+      <div class="sec-title">Listening</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--pink)">⏱ 10 min</span>
+        <span class="badge" style="color:var(--cyan)">👨‍👦 Papá &amp; Hijo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialogue-intro">
+    <strong>📋 Antes de escuchar, lean estas preguntas:</strong><br><br>
+    1. ¿Qué está buscando Laura?<br>
+    2. ¿Cuántas cuadras tiene que caminar?<br>
+    3. ¿Dónde tiene que doblar?<br>
+    4. ¿La farmacia está al lado de qué lugar?<br><br>
+    Ahora escuchen el diálogo. Pueden escucharlo línea por línea con 🔊, o todo seguido con el botón de abajo.
+  </div>
+
+  <button class="play-all-btn" id="btn-play-all-dialogue" onclick="playDialogue()">
+    <span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO
+  </button>
+
+  <div class="dialogue-box" id="dialogue-box">
+    <!-- Laura A -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura (turista)</div>
+        <div class="bubble-text" id="dl0">Excuse me! Can you help me?</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="Excuse me! Can you help me?" id="dbtn0">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos B -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos (local)</div>
+        <div class="bubble-text" id="dl1">Sure! What do you need?</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="Sure! What do you need?" id="dbtn1">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Laura -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura</div>
+        <div class="bubble-text" id="dl2">Where is the pharmacy? I need some medicine.</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="Where is the pharmacy? I need some medicine." id="dbtn2">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos</div>
+        <div class="bubble-text" id="dl3">Of course! Go straight two blocks on this street.</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="Of course! Go straight two blocks on this street." id="dbtn3">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Laura -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura</div>
+        <div class="bubble-text" id="dl4">Two blocks?</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="Two blocks?" id="dbtn4">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos</div>
+        <div class="bubble-text" id="dl5">Yes. At the traffic light, turn right.</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="Yes. At the traffic light, turn right." id="dbtn5">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Laura -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura</div>
+        <div class="bubble-text" id="dl6">Turn right at the traffic light... okay.</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="Turn right at the traffic light... okay." id="dbtn6">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos</div>
+        <div class="bubble-text" id="dl7">Then go straight. The pharmacy is on the left, next to the bank.</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="Then go straight. The pharmacy is on the left, next to the bank." id="dbtn7">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Laura -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura</div>
+        <div class="bubble-text" id="dl8">So... straight, turn right, and the pharmacy is next to the bank?</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="So... straight, turn right, and the pharmacy is next to the bank?" id="dbtn8">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos</div>
+        <div class="bubble-text" id="dl9">Exactly! It's easy, I promise!</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="Exactly! It's easy, I promise!" id="dbtn9">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Laura -->
+    <div class="bubble-row">
+      <div class="speaker-icon">👩</div>
+      <div class="bubble bubble-a">
+        <div class="bubble-speaker">Laura</div>
+        <div class="bubble-text" id="dl10">Thank you so much!</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-pink" data-speak="Thank you so much!" id="dbtn10">🔊</button>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos -->
+    <div class="bubble-row right">
+      <div class="speaker-icon">👨</div>
+      <div class="bubble bubble-b">
+        <div class="bubble-speaker">Carlos</div>
+        <div class="bubble-text" id="dl11">No problem! Have a good day!</div>
+        <div class="bubble-footer">
+          <button class="audio-btn ab-green" data-speak="No problem! Have a good day!" id="dbtn11">🔊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comprehension Questions -->
+  <div class="sub-label" style="margin-top:28px;color:var(--pink)">💡 Respuestas — haz clic para revelar</div>
+  <div class="q-list">
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        1. ¿Qué está buscando Laura? <span class="q-arrow">▼</span>
+      </button>
+      <div class="q-answer"><div class="ans-label">Respuesta</div>Laura busca una <strong>farmacia</strong> — "Where is the pharmacy?"</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        2. ¿Cuántas cuadras tiene que caminar primero? <span class="q-arrow">▼</span>
+      </button>
+      <div class="q-answer"><div class="ans-label">Respuesta</div><strong>Dos cuadras</strong> — "Go straight two blocks"</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        3. ¿Dónde tiene que doblar? <span class="q-arrow">▼</span>
+      </button>
+      <div class="q-answer"><div class="ans-label">Respuesta</div>En el <strong>semáforo, dobla a la derecha</strong> — "At the traffic light, turn right"</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        4. ¿La farmacia está al lado de qué lugar? <span class="q-arrow">▼</span>
+      </button>
+      <div class="q-answer"><div class="ans-label">Respuesta</div>Está al lado del <strong>banco</strong> — "next to the bank"</div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S5: READING ===== -->
+<section id="s5" class="section">
+  <div class="section-header">
+    <div class="sec-num">05</div>
+    <div class="sec-icon">📖</div>
+    <div class="sec-title-wrap s-orange">
+      <div class="sec-tag">Sección 5 · 10 minutos</div>
+      <div class="sec-title">Reading</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--orange)">⏱ 10 min</span>
+        <span class="badge" style="color:var(--cyan)">👨‍👦 Papá &amp; Hijo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <span class="emoji">📝</span> Lean el texto juntos. Escúchenlo completo con el botón 🔊 naranja, o cada oración por separado. Luego respondan las preguntas.
+  </div>
+
+  <div class="reading-card">
+    <div class="reading-controls">
+      <div class="reading-label" style="color:var(--orange)">📄 Texto en inglés</div>
+      <button class="audio-btn ab-orange" data-speak="Hi! My name is Mark. I am a tourist in New York. My hotel is near Times Square. Today, I want to visit the park. First, I go straight for two blocks. Then I turn left at the traffic light. The park is on the right, next to the school. After the park, I want to get some food. The restaurant is between the bank and the pharmacy. It is one block from the park. I love this city!">🔊</button>
+    </div>
+    <div class="reading-text">
+      <p style="margin-bottom:10px">
+        Hi! My name is <span class="en-word">Mark</span>. I am a <span class="en-word">tourist</span> in New York. My <span class="en-word">hotel</span> is near <span class="en-word">Times Square</span>.
+      </p>
+      <p style="margin-bottom:10px">
+        Today, I want to visit the <span class="en-word">park</span>. First, I go <span class="en-word">straight</span> for <span class="en-word">two blocks</span>. Then I turn <span class="en-word">left</span> at the <span class="en-word">traffic light</span>. The park is on the <span class="en-word">right</span>, <span class="en-word">next to</span> the school.
+      </p>
+      <p>
+        After the park, I want to get some food. The <span class="en-word">restaurant</span> is <span class="en-word">between</span> the bank and the pharmacy. It is <span class="en-word">one block</span> from the park. I love this city!
+      </p>
+    </div>
+  </div>
+
+  <!-- Reading Questions -->
+  <div class="sub-label" style="color:var(--orange)">🤔 Preguntas de comprensión — haz clic para revelar la respuesta</div>
+  <div class="q-list">
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        1. ¿Dónde está el hotel de Mark? <span class="q-arrow" style="color:var(--orange)">▼</span>
+      </button>
+      <div class="q-answer" style="color:var(--orange)"><div class="ans-label">Respuesta</div>Near Times Square — cerca de Times Square</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        2. ¿Cuántas cuadras camina Mark primero? <span class="q-arrow" style="color:var(--orange)">▼</span>
+      </button>
+      <div class="q-answer" style="color:var(--orange)"><div class="ans-label">Respuesta</div>Two blocks — dos cuadras</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        3. ¿Hacia dónde dobla en el semáforo? <span class="q-arrow" style="color:var(--orange)">▼</span>
+      </button>
+      <div class="q-answer" style="color:var(--orange)"><div class="ans-label">Respuesta</div>Left — a la izquierda</div>
+    </div>
+    <div class="q-item">
+      <button class="q-btn" onclick="toggleQ(this)">
+        4. ¿Dónde está el restaurante? <span class="q-arrow" style="color:var(--orange)">▼</span>
+      </button>
+      <div class="q-answer" style="color:var(--orange)"><div class="ans-label">Respuesta</div>Between the bank and the pharmacy — entre el banco y la farmacia</div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S6: WRITING ===== -->
+<section id="s6" class="section">
+  <div class="section-header">
+    <div class="sec-num">06</div>
+    <div class="sec-icon">✍️</div>
+    <div class="sec-title-wrap s-yellow">
+      <div class="sec-tag">Sección 6 · 10 minutos</div>
+      <div class="sec-title">Práctica Escrita</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--yellow)">⏱ 10 min</span>
+        <span class="badge" style="color:var(--cyan)">👨‍👦 Papá &amp; Hijo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <span class="emoji">✏️</span> Completen el diálogo con las palabras del recuadro. Hagan clic en <strong>"Verificar"</strong> para revisar sus respuestas, o en <strong>"Ver respuestas"</strong> si necesitan ayuda.
+  </div>
+
+  <div class="exercise-wrap" id="ex1">
+    <div class="ex-title" style="color:var(--yellow)">Completa el diálogo</div>
+    <div class="ex-desc">Usen las palabras del recuadro para completar la conversación:</div>
+    <div class="word-bank">
+      <div class="word-bank-label">📦 Word Bank</div>
+      <span class="wb-word">where</span>
+      <span class="wb-word">straight</span>
+      <span class="wb-word">right</span>
+      <span class="wb-word">past</span>
+      <span class="wb-word">next to</span>
+    </div>
+    <div class="fill-line">
+      <span>Person A: Excuse me,</span>
+      <input type="text" class="input-word" id="e1_1" data-answer="where" placeholder="___">
+      <span>is the supermarket?</span>
+      <button class="audio-btn ab-yellow" data-speak="Excuse me, where is the supermarket?" style="margin-left:auto">🔊</button>
+    </div>
+    <div class="fill-line">
+      <span>Person B: Go</span>
+      <input type="text" class="input-word" id="e1_2" data-answer="straight" placeholder="___">
+      <span>for one block.</span>
+      <button class="audio-btn ab-yellow" data-speak="Go straight for one block." style="margin-left:auto">🔊</button>
+    </div>
+    <div class="fill-line">
+      <span>Person B: Then turn</span>
+      <input type="text" class="input-word" id="e1_3" data-answer="right" placeholder="___">
+      <span>.</span>
+      <button class="audio-btn ab-yellow" data-speak="Then turn right." style="margin-left:auto">🔊</button>
+    </div>
+    <div class="fill-line">
+      <span>Person B: Go</span>
+      <input type="text" class="input-word" id="e1_4" data-answer="past" placeholder="___">
+      <span>the traffic light.</span>
+      <button class="audio-btn ab-yellow" data-speak="Go past the traffic light." style="margin-left:auto">🔊</button>
+    </div>
+    <div class="fill-line">
+      <span>Person B: The supermarket is</span>
+      <input type="text" class="input-word" id="e1_5" data-answer="next to" placeholder="___" style="width:100px">
+      <span>the park.</span>
+      <button class="audio-btn ab-yellow" data-speak="The supermarket is next to the park." style="margin-left:auto">🔊</button>
+    </div>
+    <div class="ex-actions">
+      <button class="btn-check" onclick="checkEx('ex1')">✔ VERIFICAR</button>
+      <button class="btn-reveal" onclick="revealEx('ex1')">👁 VER RESPUESTAS</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S7: ACTIVIDAD DÚO ===== -->
+<section id="s7" class="section">
+  <div class="section-header">
+    <div class="sec-num">07</div>
+    <div class="sec-icon">👨‍👦</div>
+    <div class="sec-title-wrap s-purple">
+      <div class="sec-tag">Sección 7 · 5 minutos</div>
+      <div class="sec-title">Actividad: Papá &amp; Hijo</div>
+      <div class="badges">
+        <span class="badge badge-time" style="color:var(--purple)">⏱ 5 min</span>
+        <span class="badge" style="color:var(--pink)">🎭 Role Play</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-callout" style="border-color:rgba(191,0,255,.3);background:rgba(191,0,255,.05)">
+    <span class="emoji">🎭</span> Es hora de practicar en pareja. Usen el mapa de abajo. <strong>Papá pregunta, Hijo da las direcciones.</strong>
+    Después, si quieren, ¡cambien los roles!
+  </div>
+
+  <div class="map-wrap">
+    <div class="map-label">🗺️ Mapa del barrio</div>
+    <svg class="activity-map" viewBox="0 0 490 310" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px">
+      <rect width="490" height="310" fill="#080815"/>
+      <!-- Grid lines subtle -->
+      <line x1="0" y1="165" x2="490" y2="165" stroke="#ffffff09" stroke-width="1"/>
+      <line x1="0" y1="180" x2="490" y2="180" stroke="#ffffff09" stroke-width="1"/>
+      <line x1="295" y1="0" x2="295" y2="310" stroke="#ffffff09" stroke-width="1"/>
+      <line x1="310" y1="0" x2="310" y2="310" stroke="#ffffff09" stroke-width="1"/>
+      <!-- Horizontal street -->
+      <rect x="0" y="163" width="490" height="20" fill="#1a1a35" rx="0"/>
+      <!-- Vertical street -->
+      <rect x="293" y="0" width="20" height="310" fill="#1a1a35"/>
+      <!-- Dashed center lines -->
+      <line x1="0" y1="173" x2="490" y2="173" stroke="#ffffff18" stroke-width="1" stroke-dasharray="12,8"/>
+      <line x1="303" y1="0" x2="303" y2="310" stroke="#ffffff18" stroke-width="1" stroke-dasharray="12,8"/>
+      <!-- NW Block: PARK -->
+      <rect x="6" y="6" width="280" height="152" fill="#0b1f0b" rx="8"/>
+      <rect x="6" y="6" width="280" height="152" fill="none" stroke="#00ff88" stroke-width="1.5" rx="8"/>
+      <text x="146" y="72" text-anchor="middle" fill="#00ff88" font-family="Exo 2,sans-serif" font-size="22" font-weight="700">🌳 PARK</text>
+      <text x="146" y="96" text-anchor="middle" fill="#00ff8855" font-family="Exo 2,sans-serif" font-size="12">Parque</text>
+      <!-- NE Block: PHARMACY (GOAL) -->
+      <rect x="318" y="6" width="166" height="152" fill="#1a0020" rx="8"/>
+      <rect x="318" y="6" width="166" height="152" fill="none" stroke="#ff0080" stroke-width="2" rx="8"/>
+      <text x="401" y="60" text-anchor="middle" fill="#ff0080" font-family="Exo 2,sans-serif" font-size="17" font-weight="700">💊 PHARMACY</text>
+      <text x="401" y="82" text-anchor="middle" fill="#ff008088" font-family="Exo 2,sans-serif" font-size="11">Farmacia</text>
+      <rect x="340" y="98" width="122" height="28" fill="rgba(255,0,128,.15)" rx="6"/>
+      <text x="401" y="116" text-anchor="middle" fill="#ff0080" font-family="Exo 2,sans-serif" font-size="13" font-weight="800">🎯 META / GOAL</text>
+      <!-- SW Block: BANK (START) -->
+      <rect x="6" y="188" width="140" height="116" fill="#1a0d00" rx="8"/>
+      <rect x="6" y="188" width="140" height="116" fill="none" stroke="#ff6a00" stroke-width="1.5" rx="8"/>
+      <text x="76" y="238" text-anchor="middle" fill="#ff6a00" font-family="Exo 2,sans-serif" font-size="19" font-weight="700">🏦 BANK</text>
+      <text x="76" y="258" text-anchor="middle" fill="#ff6a0066" font-family="Exo 2,sans-serif" font-size="12">Banco</text>
+      <rect x="20" y="270" width="112" height="24" fill="rgba(255,230,0,.12)" rx="5"/>
+      <text x="76" y="286" text-anchor="middle" fill="#ffe600" font-family="Exo 2,sans-serif" font-size="12" font-weight="800">📍 START / INICIO</text>
+      <!-- SC Block: SCHOOL -->
+      <rect x="152" y="188" width="136" height="116" fill="#0a0a2d" rx="8"/>
+      <rect x="152" y="188" width="136" height="116" fill="none" stroke="#00e5ff" stroke-width="1.5" rx="8"/>
+      <text x="220" y="238" text-anchor="middle" fill="#00e5ff" font-family="Exo 2,sans-serif" font-size="17" font-weight="700">🏫 SCHOOL</text>
+      <text x="220" y="258" text-anchor="middle" fill="#00e5ff55" font-family="Exo 2,sans-serif" font-size="12">Escuela</text>
+      <!-- SE Block: RESTAURANT -->
+      <rect x="318" y="188" width="166" height="116" fill="#1a1a00" rx="8"/>
+      <rect x="318" y="188" width="166" height="116" fill="none" stroke="#ffe600" stroke-width="1.5" rx="8"/>
+      <text x="401" y="238" text-anchor="middle" fill="#ffe600" font-family="Exo 2,sans-serif" font-size="17" font-weight="700">🍽 RESTAURANT</text>
+      <text x="401" y="258" text-anchor="middle" fill="#ffe60055" font-family="Exo 2,sans-serif" font-size="12">Restaurante</text>
+      <!-- Traffic light at intersection -->
+      <rect x="285" y="148" width="14" height="28" fill="#222240" rx="4" stroke="#444466" stroke-width="1"/>
+      <circle cx="292" cy="157" r="4.5" fill="#ff3333"/>
+      <circle cx="292" cy="168" r="4.5" fill="#44ff44"/>
+      <text x="292" y="145" text-anchor="middle" fill="#888" font-family="sans-serif" font-size="9">🚦</text>
+      <!-- Path arrows -->
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffe600aa"/>
+        </marker>
+      </defs>
+      <path d="M 76 163 L 280 163" stroke="#ffe60077" stroke-width="3" stroke-dasharray="8,5" marker-end="url(#arrow)" fill="none"/>
+      <path d="M 303 163 L 303 20" stroke="#ffe60077" stroke-width="3" stroke-dasharray="8,5" marker-end="url(#arrow)" fill="none"/>
+      <!-- Street labels -->
+      <text x="145" y="158" text-anchor="middle" fill="#ffffff22" font-family="Exo 2,sans-serif" font-size="9" font-weight="600">MAIN STREET</text>
+      <text x="288" y="100" text-anchor="middle" fill="#ffffff22" font-family="Exo 2,sans-serif" font-size="9" font-weight="600" transform="rotate(-90,288,100)">NORTH AVE</text>
+    </svg>
+  </div>
+
+  <div class="duo-cards">
+    <div class="duo-card duo-dad">
+      <div class="duo-role">👨 Papá — Persona A</div>
+      <div class="duo-text">
+        Estás en el <strong>Banco (BANK)</strong> y necesitas ir a la <strong>Farmacia (PHARMACY)</strong>. Pregúntale a tu hijo cómo llegar.<br><br>
+        Di en inglés:
+      </div>
+      <div class="duo-english">
+        "Excuse me, where is the pharmacy?"
+        <button class="audio-btn" data-speak="Excuse me, where is the pharmacy?">🔊</button>
+      </div>
+    </div>
+    <div class="duo-card duo-son">
+      <div class="duo-role">👦 Hijo — Persona B</div>
+      <div class="duo-text">
+        Tu papá está en el <strong>Banco</strong> y quiere llegar a la <strong>Farmacia</strong>. Mira el mapa y dale las direcciones en inglés.
+      </div>
+      <div class="duo-english" style="font-size:14px;flex-wrap:wrap;gap:8px">
+        <div>
+          "Go straight."<br>
+          "At the traffic light, turn left."<br>
+          "The pharmacy is on your right."
+        </div>
+        <button class="audio-btn ab-green" data-speak="Go straight. At the traffic light, turn left. The pharmacy is on your right.">🔊</button>
+      </div>
+      <div class="son-hint">
+        💡 <strong>Desafío extra:</strong> ¿Puedes agregar "It's next to the restaurant" al final?
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== S8: TAREA ===== -->
+<section id="s8" class="section">
+  <div class="hw-banner">
+    <h2>🏠 Tarea en Casa</h2>
+    <p>Hagan estos ejercicios en casa para seguir practicando. ¡Todo está aquí, no necesitan buscar nada más!</p>
+  </div>
+
+  <!-- HW EX 1: Fill in the blank -->
+  <div class="hw-section">
+    <div class="hw-section-title">📝 Ejercicio 1 — Completa las oraciones</div>
+    <div class="exercise-wrap" id="hw1">
+      <div class="ex-desc">Completen cada oración con la palabra correcta del recuadro. Hagan clic en 🔊 para escuchar cómo suena la oración completa.</div>
+      <div class="word-bank">
+        <div class="word-bank-label">📦 Word Bank</div>
+        <span class="wb-word" style="border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08);color:var(--amber)">between</span>
+        <span class="wb-word" style="border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08);color:var(--amber)">left</span>
+        <span class="wb-word" style="border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08);color:var(--amber)">corner</span>
+        <span class="wb-word" style="border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08);color:var(--amber)">blocks</span>
+        <span class="wb-word" style="border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08);color:var(--amber)">turn</span>
+      </div>
+      <div class="fill-line">
+        <span>1. The park is two</span>
+        <input type="text" class="input-word" id="hw1_1" data-answer="blocks" placeholder="___">
+        <span>from here.</span>
+        <button class="audio-btn ab-amber" data-speak="The park is two blocks from here." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="fill-line">
+        <span>2.</span>
+        <input type="text" class="input-word" id="hw1_2" data-answer="turn" placeholder="___" style="width:90px">
+        <span>right at the traffic light.</span>
+        <button class="audio-btn ab-amber" data-speak="Turn right at the traffic light." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="fill-line">
+        <span>3. The school is on the</span>
+        <input type="text" class="input-word" id="hw1_3" data-answer="corner" placeholder="___">
+        <span>.</span>
+        <button class="audio-btn ab-amber" data-speak="The school is on the corner." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="fill-line">
+        <span>4. The hospital is</span>
+        <input type="text" class="input-word" id="hw1_4" data-answer="between" placeholder="___">
+        <span>the bank and the restaurant.</span>
+        <button class="audio-btn ab-amber" data-speak="The hospital is between the bank and the restaurant." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="fill-line">
+        <span>5. At the corner,</span>
+        <input type="text" class="input-word" id="hw1_5" data-answer="turn" placeholder="___" style="width:90px">
+        <span>left.</span>
+        <button class="audio-btn ab-amber" data-speak="At the corner, turn left." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="fill-line">
+        <span>6. Go straight, then turn</span>
+        <input type="text" class="input-word" id="hw1_6" data-answer="left" placeholder="___" style="width:90px">
+        <span>.</span>
+        <button class="audio-btn ab-amber" data-speak="Go straight, then turn left." style="margin-left:auto">🔊</button>
+      </div>
+      <div class="ex-actions">
+        <button class="btn-check" style="border-color:var(--amber);color:var(--amber)" onclick="checkEx('hw1')">✔ VERIFICAR</button>
+        <button class="btn-reveal" onclick="revealEx('hw1')">👁 VER RESPUESTAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HW EX 2: Listen & Repeat -->
+  <div class="hw-section">
+    <div class="hw-section-title">🔊 Ejercicio 2 — Escucha y Repite</div>
+    <div class="exercise-wrap">
+      <div class="ex-desc">Hagan clic en 🔊 para escuchar cada oración. Luego repítanla en voz alta tratando de imitar la pronunciación. ¡Inténtenlo al menos 2 veces cada una!</div>
+      <div class="listen-repeat-grid">
+        <div class="lr-card">
+          <span class="lr-num">01</span>
+          <span class="lr-text">Go straight two blocks.</span>
+          <button class="audio-btn ab-amber" data-speak="Go straight two blocks.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">02</span>
+          <span class="lr-text">Turn left at the traffic light.</span>
+          <button class="audio-btn ab-amber" data-speak="Turn left at the traffic light.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">03</span>
+          <span class="lr-text">The pharmacy is next to the bank.</span>
+          <button class="audio-btn ab-amber" data-speak="The pharmacy is next to the bank.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">04</span>
+          <span class="lr-text">Excuse me, where is the hospital?</span>
+          <button class="audio-btn ab-amber" data-speak="Excuse me, where is the hospital?">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">05</span>
+          <span class="lr-text">It's on the corner.</span>
+          <button class="audio-btn ab-amber" data-speak="It's on the corner.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">06</span>
+          <span class="lr-text">Cross the street, then turn right.</span>
+          <button class="audio-btn ab-amber" data-speak="Cross the street, then turn right.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">07</span>
+          <span class="lr-text">Take the first street on the left.</span>
+          <button class="audio-btn ab-amber" data-speak="Take the first street on the left.">🔊</button>
+        </div>
+        <div class="lr-card">
+          <span class="lr-num">08</span>
+          <span class="lr-text">It's between the park and the school.</span>
+          <button class="audio-btn ab-amber" data-speak="It's between the park and the school.">🔊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HW EX 3: Mini Dialogue -->
+  <div class="hw-section">
+    <div class="hw-section-title">🎧 Ejercicio 3 — Mini Diálogo</div>
+    <div class="dialogue-intro" style="border-color:rgba(255,179,0,.2)">
+      <strong>📋 Lean primero las preguntas de abajo. Luego escuchen el diálogo (completo o línea por línea) y contesten.</strong>
+    </div>
+
+    <button class="play-all-btn" id="btn-play-all-hw" onclick="playHwDialogue()" style="border-color:var(--amber);color:var(--amber)">
+      <span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO
+    </button>
+
+    <div class="dialogue-box">
+      <div class="bubble-row">
+        <div class="speaker-icon">👩</div>
+        <div class="bubble bubble-a">
+          <div class="bubble-speaker">Maria</div>
+          <div class="bubble-text" id="hwdl0">Excuse me! Where is the hospital?</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-amber" data-speak="Excuse me! Where is the hospital?" id="hwdbtn0">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row right">
+        <div class="speaker-icon">👨</div>
+        <div class="bubble bubble-b">
+          <div class="bubble-speaker">John</div>
+          <div class="bubble-text" id="hwdl1">It's not far! Go straight for three blocks.</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-green" data-speak="It's not far! Go straight for three blocks." id="hwdbtn1">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="speaker-icon">👩</div>
+        <div class="bubble bubble-a">
+          <div class="bubble-speaker">Maria</div>
+          <div class="bubble-text" id="hwdl2">Three blocks?</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-amber" data-speak="Three blocks?" id="hwdbtn2">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row right">
+        <div class="speaker-icon">👨</div>
+        <div class="bubble bubble-b">
+          <div class="bubble-speaker">John</div>
+          <div class="bubble-text" id="hwdl3">Yes. Then turn left. The hospital is on the corner.</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-green" data-speak="Yes. Then turn left. The hospital is on the corner." id="hwdbtn3">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="speaker-icon">👩</div>
+        <div class="bubble bubble-a">
+          <div class="bubble-speaker">Maria</div>
+          <div class="bubble-text" id="hwdl4">Is it next to anything?</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-amber" data-speak="Is it next to anything?" id="hwdbtn4">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row right">
+        <div class="speaker-icon">👨</div>
+        <div class="bubble bubble-b">
+          <div class="bubble-speaker">John</div>
+          <div class="bubble-text" id="hwdl5">Yes, it's between the park and the school.</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-green" data-speak="Yes, it's between the park and the school." id="hwdbtn5">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="speaker-icon">👩</div>
+        <div class="bubble bubble-a">
+          <div class="bubble-speaker">Maria</div>
+          <div class="bubble-text" id="hwdl6">Perfect! Thank you!</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-amber" data-speak="Perfect! Thank you!" id="hwdbtn6">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row right">
+        <div class="speaker-icon">👨</div>
+        <div class="bubble bubble-b">
+          <div class="bubble-speaker">John</div>
+          <div class="bubble-text" id="hwdl7">You're welcome!</div>
+          <div class="bubble-footer">
+            <button class="audio-btn ab-green" data-speak="You're welcome!" id="hwdbtn7">🔊</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comprehension Questions HW -->
+    <div class="sub-label" style="margin-top:28px;color:var(--amber)">💡 Preguntas — haz clic para revelar</div>
+    <div class="q-list">
+      <div class="q-item">
+        <button class="q-btn" onclick="toggleQ(this)">
+          1. ¿Qué está buscando Maria? <span class="q-arrow" style="color:var(--amber)">▼</span>
+        </button>
+        <div class="q-answer" style="color:var(--amber)"><div class="ans-label">Respuesta</div>El hospital — "Where is the hospital?"</div>
+      </div>
+      <div class="q-item">
+        <button class="q-btn" onclick="toggleQ(this)">
+          2. ¿Cuántas cuadras camina? <span class="q-arrow" style="color:var(--amber)">▼</span>
+        </button>
+        <div class="q-answer" style="color:var(--amber)"><div class="ans-label">Respuesta</div>Tres cuadras — "three blocks"</div>
+      </div>
+      <div class="q-item">
+        <button class="q-btn" onclick="toggleQ(this)">
+          3. ¿Hacia dónde dobla? <span class="q-arrow" style="color:var(--amber)">▼</span>
+        </button>
+        <div class="q-answer" style="color:var(--amber)"><div class="ans-label">Respuesta</div>A la izquierda — "turn left"</div>
+      </div>
+      <div class="q-item">
+        <button class="q-btn" onclick="toggleQ(this)">
+          4. ¿El hospital está entre qué dos lugares? <span class="q-arrow" style="color:var(--amber)">▼</span>
+        </button>
+        <div class="q-answer" style="color:var(--amber)"><div class="ans-label">Respuesta</div>Entre el parque y la escuela — "between the park and the school"</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="border-left-color:var(--amber);margin-top:28px">
+      <strong style="color:var(--amber)">⭐ ¡Buen trabajo!</strong> Completaron la clase de hoy. La próxima vez que vean una película o serie en inglés, intenten identificar cuando alguien da o pide direcciones. ¡Ya van a entender mucho más!
+    </div>
+  </div>
+</section>
+
+<!-- padding at bottom -->
+<div style="height:60px"></div>
+
+<script>
+// ===== SPEECH SYNTHESIS =====
+let speakActive = false;
+
+function speak(text, btn) {
+  const synth = window.speechSynthesis;
+  if (!synth) { alert('Tu navegador no soporta audio. Por favor usa Chrome o Edge.'); return; }
+  
+  // If same button playing, stop
+  if (btn && btn.classList.contains('playing')) {
+    synth.cancel();
+    btn.classList.remove('playing');
+    speakActive = false;
+    return;
+  }
+  
+  synth.cancel();
+  document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+  
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.82;
+  utter.pitch = 1.0;
+  
+  if (btn) {
+    btn.classList.add('playing');
+    utter.onend = () => { btn.classList.remove('playing'); speakActive = false; };
+    utter.onerror = () => { btn.classList.remove('playing'); speakActive = false; };
+  }
+  speakActive = true;
+  synth.speak(utter);
+}
+
+// Global click handler for all data-speak buttons
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-speak]').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      speak(this.dataset.speak, this);
+    });
+  });
+});
+
+// ===== PLAY ALL DIALOGUE =====
+let dialoguePlaying = false;
+
+const dialogueLines = [
+  { text: "Excuse me! Can you help me?", btn: 'dbtn0' },
+  { text: "Sure! What do you need?", btn: 'dbtn1' },
+  { text: "Where is the pharmacy? I need some medicine.", btn: 'dbtn2' },
+  { text: "Of course! Go straight two blocks on this street.", btn: 'dbtn3' },
+  { text: "Two blocks?", btn: 'dbtn4' },
+  { text: "Yes. At the traffic light, turn right.", btn: 'dbtn5' },
+  { text: "Turn right at the traffic light... okay.", btn: 'dbtn6' },
+  { text: "Then go straight. The pharmacy is on the left, next to the bank.", btn: 'dbtn7' },
+  { text: "So... straight, turn right, and the pharmacy is next to the bank?", btn: 'dbtn8' },
+  { text: "Exactly! It's easy, I promise!", btn: 'dbtn9' },
+  { text: "Thank you so much!", btn: 'dbtn10' },
+  { text: "No problem! Have a good day!", btn: 'dbtn11' }
+];
+
+const hwDialogueLines = [
+  { text: "Excuse me! Where is the hospital?", btn: 'hwdbtn0' },
+  { text: "It's not far! Go straight for three blocks.", btn: 'hwdbtn1' },
+  { text: "Three blocks?", btn: 'hwdbtn2' },
+  { text: "Yes. Then turn left. The hospital is on the corner.", btn: 'hwdbtn3' },
+  { text: "Is it next to anything?", btn: 'hwdbtn4' },
+  { text: "Yes, it's between the park and the school.", btn: 'hwdbtn5' },
+  { text: "Perfect! Thank you!", btn: 'hwdbtn6' },
+  { text: "You're welcome!", btn: 'hwdbtn7' }
+];
+
+function speakLine(text, btnId, rate) {
+  return new Promise(resolve => {
+    const synth = window.speechSynthesis;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate || 0.82;
+    const btn = document.getElementById(btnId);
+    if (btn) btn.classList.add('playing');
+    utter.onend = () => {
+      if (btn) btn.classList.remove('playing');
+      setTimeout(resolve, 420);
+    };
+    utter.onerror = () => {
+      if (btn) btn.classList.remove('playing');
+      resolve();
+    };
+    synth.speak(utter);
+  });
+}
+
+async function playDialogue() {
+  const masterBtn = document.getElementById('btn-play-all-dialogue');
+  const synth = window.speechSynthesis;
+  if (dialoguePlaying) {
+    synth.cancel();
+    dialoguePlaying = false;
+    masterBtn.classList.remove('playing');
+    masterBtn.innerHTML = '<span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO';
+    document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+    return;
+  }
+  dialoguePlaying = true;
+  masterBtn.classList.add('playing');
+  masterBtn.innerHTML = '<span class="icon">⏹</span> DETENER';
+  synth.cancel();
+  document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+  
+  for (const line of dialogueLines) {
+    if (!dialoguePlaying) break;
+    await speakLine(line.text, line.btn);
+  }
+  dialoguePlaying = false;
+  masterBtn.classList.remove('playing');
+  masterBtn.innerHTML = '<span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO';
+}
+
+let hwDialoguePlaying = false;
+async function playHwDialogue() {
+  const masterBtn = document.getElementById('btn-play-all-hw');
+  const synth = window.speechSynthesis;
+  if (hwDialoguePlaying) {
+    synth.cancel();
+    hwDialoguePlaying = false;
+    masterBtn.classList.remove('playing');
+    masterBtn.innerHTML = '<span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO';
+    document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+    return;
+  }
+  hwDialoguePlaying = true;
+  masterBtn.classList.add('playing');
+  masterBtn.innerHTML = '<span class="icon">⏹</span> DETENER';
+  synth.cancel();
+  document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+  
+  for (const line of hwDialogueLines) {
+    if (!hwDialoguePlaying) break;
+    await speakLine(line.text, line.btn);
+  }
+  hwDialoguePlaying = false;
+  masterBtn.classList.remove('playing');
+  masterBtn.innerHTML = '<span class="icon">▶</span> ESCUCHAR TODO EL DIÁLOGO';
+}
+
+// ===== EXERCISES =====
+function checkEx(wrapId) {
+  const wrap = document.getElementById(wrapId);
+  wrap.querySelectorAll('input[data-answer]').forEach(input => {
+    const val = input.value.trim().toLowerCase();
+    const ans = input.dataset.answer.toLowerCase();
+    input.classList.remove('correct', 'incorrect');
+    if (val === '') return;
+    if (val === ans) input.classList.add('correct');
+    else input.classList.add('incorrect');
+  });
+}
+
+function revealEx(wrapId) {
+  const wrap = document.getElementById(wrapId);
+  wrap.querySelectorAll('input[data-answer]').forEach(input => {
+    input.value = input.dataset.answer;
+    input.classList.remove('incorrect');
+    input.classList.add('correct');
+  });
+}
+
+// ===== COMPREHENSION TOGGLE =====
+function toggleQ(btn) {
+  const answer = btn.nextElementSibling;
+  const arrow = btn.querySelector('.q-arrow');
+  if (answer.classList.contains('show')) {
+    answer.classList.remove('show');
+    btn.classList.remove('open');
+  } else {
+    answer.classList.add('show');
+    btn.classList.add('open');
+  }
+}
+
+// ===== SCROLL PROGRESS DOTS =====
+const sections = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+const dots = document.querySelectorAll('.prog-dot');
+
+function scrollToSec(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = sections.indexOf(entry.target.id);
+      if (idx !== -1) {
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+// ===== TIMER =====
+let timerInterval = null;
+let timerSeconds = 3600;
+let timerRunning = false;
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.querySelector('#timer-display span').textContent = '▶ REANUDAR';
+  } else {
+    timerRunning = true;
+    document.querySelector('#timer-display span').textContent = '⏸ PAUSAR';
+    timerInterval = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').innerHTML = '00:00<span>¡Fin!</span>';
+        return;
+      }
+      timerSeconds--;
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      const display = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      document.getElementById('timer-display').innerHTML = display + '<span>⏸ PAUSAR</span>';
+    }, 1000);
+  }
+}
+</script>
+</body>
+</html>
